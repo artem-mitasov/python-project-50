@@ -1,0 +1,26 @@
+# venv
+.venv/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# Unit test / coverage reports
+.pytest_cache/
+.coverage
+htmlcov/
+
+# macOs staff
+.DS_Store
+
+# VS code
+.vscode/
+
+# Build
+dist/
+
+# Asciinema recordings
+*.cast
+
+# JetBrains IDE (PyCharm, IntelliJ IDEA)
+.idea/
