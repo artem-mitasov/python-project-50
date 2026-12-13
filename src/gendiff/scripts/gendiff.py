@@ -1,4 +1,5 @@
 import argparse
+import json
 
 
 def main():
@@ -8,8 +9,13 @@ def main():
     parser.add_argument('-f', '--format', help = 'set format of output')
     parser.add_argument("first_file")
     parser.add_argument("second_file")
-    parser.parse_args()
+    
+    filepath = parser.parse_args()
+    
+    file1 = json.load(open(filepath.first_file))
+    file2 = json.load(open(filepath.second_file))
 
+    
 
 if __name__ == "__main__":
     main()
