@@ -23,6 +23,10 @@ cd python-project-50
 ## Использование
 
 <!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+[Demonstration] (https://asciinema.org/a/n4TWYDA5Hf62JWCg) Compare two JSON configuration files:
+```bash
+uv run gendiff tests/file1.json tests/file2.json
+```
 
 ---
 
