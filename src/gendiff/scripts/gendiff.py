@@ -4,9 +4,9 @@ import json
 
 def main():
     parser = argparse.ArgumentParser(
-        description = "Compares two configuration files and shows a difference."
+        description="Compares two configuration files and shows a difference."
     )
-    parser.add_argument('-f', '--format', help = 'set format of output')
+    parser.add_argument('-f', '--format', help='set format of output')
     parser.add_argument("first_file")
     parser.add_argument("second_file")
     
@@ -20,50 +20,70 @@ def generate_diff(filepath1, filepath2):
     file1 = json.load(open(filepath1))
     file2 = json.load(open(filepath2))
     
+    MISSING = object()  # introducing missing_flag
+        
+    # collecting all data from both filet to one dict
+    combined_data = combine_data_from_files(file1, file2, MISSING)
+    
+    # formatting data types to string
+    formatted_data = format_to_string(combined_data, MISSING)
+            
+    # generating result string
+    result = generate_result(formatted_data, MISSING)
+    
+    return result
 
-    combined = {}
-    MISSING = object()
+
+def combine_data_from_files(file1, file2, missing_flag):
+    combined_data = {}
+    
     keys = set(file1) | set(file2)
-
+    
     for key in sorted(keys):
         if key in file1:
-            combined[key] = [file1[key]]
+            combined_data[key] = [file1[key]]
         else:
-            combined[key] = [MISSING]
+            combined_data[key] = [missing_flag]
         if key in file2:
-            combined[key].append(file2[key])
+            combined_data[key].append(file2[key])
         else:
-            combined[key].append(MISSING)
+            combined_data[key].append(missing_flag)
+
+    return combined_data
 
 
-    for key, value in combined.items():
-        for index, item in enumerate(value):
-            if item is not MISSING:
-                value[index] = str(item).lower()
-            
-         
-    res = "{\n"
-    for key, value in combined.items():
-        if MISSING not in value:
+def format_to_string(combined_data, missing_flag):
+    formatted_data = {}
+    for key, value in combined_data.items():
+        formatted_data[key] = []
+        for item in value:
+            if item is missing_flag:
+                formatted_data[key].append(missing_flag)
+            elif isinstance(item, bool):
+                formatted_data[key].append(str(item).lower())
+            else:
+                formatted_data[key].append(str(item))
+    return formatted_data              
+
+
+def generate_result(formatted_data, missing_flag):
+    result_string = ""
+    for key, value in formatted_data.items():
+        if missing_flag not in value:
             if value[0] == value[1]:
-                res += f'    {key}: {value[0]}\n'
+                result_string += f'    {key}: {value[0]}\n'
             else:
-                res += f'  - {key}: {value[0]}\n'
-                res += f'  + {key}: {value[1]}\n'
+                result_string += f'  - {key}: {value[0]}\n'
+                result_string += f'  + {key}: {value[1]}\n'
         else:
-            if value[0] is MISSING:
-                res += f'  + {key}: {value[1]}\n'
+            if value[0] is missing_flag:
+                result_string += f'  + {key}: {value[1]}\n'
             else:
-                res += f'  - {key}: {value[0]}\n'
+                result_string += f'  - {key}: {value[0]}\n'
 
-    res += "}"
-
-    return res
-
+    return f"{{\n{result_string}}}"
     
 
-
- 
 if __name__ == "__main__":
     main()
 
