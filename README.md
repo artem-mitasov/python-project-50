@@ -24,13 +24,17 @@ cd python-project-50
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
-[Demonstration] (https://asciinema.org/a/n4TWYDA5Hf62JWCg) Compare two JSON configuration files:
+Compare two JSON and two YAML configuration files:
+[Demonstration](https://asciinema.org/a/G69Xb69UdXJZxO0H) 
+
 ```bash
-uv run gendiff tests/file1.json tests/file2.json
+gendiff tests/test_data/json_file1.json tests/test_data/json_file2.json
+gendiff tests/test_data/yaml_file1.yml tests/test_data/yaml_file2.yml 
 ```
 
----
+<details>
+
+
 
 <details>
 <summary>Автоматические тесты Хекслета</summary>

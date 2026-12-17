@@ -1,5 +1,7 @@
 import argparse
-import json
+from pathlib import Path
+
+from gendiff.scripts.parser import parse_data
 
 
 def main():
@@ -13,13 +15,13 @@ def main():
     filepath = parser.parse_args()
     
     print(generate_diff(filepath.first_file, filepath.second_file))
-    
+
 
 def generate_diff(filepath1, filepath2):
 
-    file1 = json.load(open(filepath1))
-    file2 = json.load(open(filepath2))
-    
+    file1 = parse_data(*extract_content_format(filepath1))
+    file2 = parse_data(*extract_content_format(filepath2))
+
     MISSING = object()  # introducing missing_flag
         
     # collecting all data from both filet to one dict
@@ -32,6 +34,14 @@ def generate_diff(filepath1, filepath2):
     result = generate_result(formatted_data, MISSING)
     
     return result
+
+
+def extract_content_format(filepath):
+    content = open(filepath).read()
+    file_format = Path(filepath).suffix
+    if file_format == '.yml':
+        file_format = '.yaml'
+    return content, file_format
 
 
 def combine_data_from_files(file1, file2, missing_flag):
