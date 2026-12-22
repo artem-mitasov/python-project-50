@@ -1,0 +1,6 @@
+common:
+  setting1: Value 1
+  setting3: true
+  setting5:
+    key5: value5
+host: hexlet.io

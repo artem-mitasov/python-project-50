@@ -11,11 +11,15 @@ file_list = [
     ('json_file3.json', 'json_file3.json', 'result3.txt'),
     ('json_file3.json', 'json_file2.json', 'result4.txt'),
     ('json_file1.json', 'json_file3.json', 'result5.txt'),
+    ('nested_file1.json', 'nested_file2.json', 'result6.txt'),
+    ('nested_file3.json', 'nested_file4.json', 'result7.txt'),
     ('yaml_file1.yml', 'yaml_file2.yml', 'result1.txt'),
     ('yaml_file1.yml', 'yaml_file1.yml', 'result2.txt'),
     ('yaml_file3.yml', 'yaml_file3.yml', 'result3.txt'),
     ('yaml_file3.yml', 'yaml_file2.yml', 'result4.txt'),
     ('yaml_file1.yml', 'yaml_file3.yml', 'result5.txt'),
+    ('nested_file1.yml', 'nested_file2.yml', 'result6.txt'),
+    ('nested_file3.yml', 'nested_file4.yml', 'result7.txt'),
 ]
 
 @pytest.mark.parametrize('first_file, second_file, expected', file_list)
@@ -25,6 +29,6 @@ def test_generate_diff(first_file, second_file, expected):
         TEST_DATA_PATH / second_file
         )
 
-    expected = (TEST_DATA_PATH / expected).read_text()
+    expected_output = (TEST_DATA_PATH / expected).read_text()
 
-    assert actual == expected
+    assert actual == expected_output

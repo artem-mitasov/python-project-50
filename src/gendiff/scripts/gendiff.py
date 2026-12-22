@@ -25,8 +25,7 @@ def main():
         generate_diff(
             argument.first_file,
             argument.second_file,
-            argument.format
-            )
+            argument.format)
         )
 
 
@@ -35,10 +34,10 @@ def generate_diff(filepath1, filepath2, format_name='stylish'):
     file1 = parse_data(*extract_content_format(filepath1))
     file2 = parse_data(*extract_content_format(filepath2))
 
-    prepared_to_format = build_diff(file1, file2)
+    prepared_data = build_diff(file1, file2)
 
     selected_formatter = formatter.formatters[format_name]
-    return selected_formatter(prepared_to_format)
+    return selected_formatter(prepared_data)
 
 
 def extract_content_format(filepath):

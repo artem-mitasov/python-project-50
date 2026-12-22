@@ -1,5 +1,5 @@
 def build_diff(file1, file2):
-    combined_data = []
+    prepared_data = []
     keys = set(file1) | set(file2)
     
     for key in sorted(keys):
@@ -15,14 +15,22 @@ def build_diff(file1, file2):
             knot['added_value'] = file2[key]
 
         else:
-            if file1[key] == file2[key]:
-                knot['type'] = 'unchanged'
-                knot['value'] = file1[key]
+            if (
+                not isinstance(file1[key], dict) or 
+                not isinstance(file2[key], dict)
+            ):
+
+                if file1[key] == file2[key]:
+                    knot['type'] = 'unchanged'
+                    knot['value'] = file1[key]
+                else:
+                    knot['type'] = 'changed'
+                    knot['removed_value'] = file1[key]
+                    knot['added_value'] = file2[key]
             else:
-                knot['type'] = 'changed'
-                knot['removed_value'] = file1[key]
-                knot['added_value'] = file2[key]
+                knot['type'] = 'nested'
+                knot['children'] = build_diff(file1[key], file2[key])
 
-        combined_data.append(knot)
+        prepared_data.append(knot)
 
-    return combined_data
+    return prepared_data
