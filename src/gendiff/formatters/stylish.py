@@ -6,7 +6,7 @@ def stylish(prepared_data):
         result = []
         for item in prepared_data:
             if item['type'] != 'nested':
-                result.append(f'{plain_formatter(item, depth, step)}')
+                result.append(f'{stylish_node_formatter(item, depth, step)}')
             else:
                 result.append(
                     f'{depth + step}{item["key"]}: '
@@ -19,7 +19,7 @@ def stylish(prepared_data):
     return iter_(prepared_data, depth, step)
 
 
-def plain_formatter(knot, depth, step):
+def stylish_node_formatter(knot, depth, step):
     match knot['type']:
         case 'removed':
             value = output_formatter(knot['removed_value'], depth, step)

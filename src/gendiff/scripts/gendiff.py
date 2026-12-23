@@ -1,7 +1,7 @@
 import argparse
 from pathlib import Path
 
-from gendiff.scripts import formatter
+from gendiff.formatters import formatters
 from gendiff.scripts.build_diff import build_diff
 from gendiff.scripts.parser import parse_data
 
@@ -18,15 +18,17 @@ def main():
         )
     parser.add_argument("first_file")
     parser.add_argument("second_file")
-        
+
     argument = parser.parse_args()
-     
-    print(
-        generate_diff(
-            argument.first_file,
-            argument.second_file,
-            argument.format)
-        )
+    try:
+        print(
+            generate_diff(
+                argument.first_file,
+                argument.second_file,
+                argument.format)
+            )
+    except ValueError as e:
+        print(e) 
 
 
 def generate_diff(filepath1, filepath2, format_name='stylish'):
@@ -36,7 +38,14 @@ def generate_diff(filepath1, filepath2, format_name='stylish'):
 
     prepared_data = build_diff(file1, file2)
 
-    selected_formatter = formatter.formatters[format_name]
+    if format_name not in formatters:
+        available_formats = ', '.join(formatters.keys())
+        raise ValueError(
+            f"Unknown format: '{format_name}'. "
+            f"Available formats: {available_formats}"
+        )
+
+    selected_formatter = formatters[format_name]
     return selected_formatter(prepared_data)
 
 
