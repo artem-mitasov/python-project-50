@@ -7,14 +7,21 @@ from gendiff.scripts.parser import parse_data
 
 
 def main():
+    available_formats = ', '.join(formatters.keys())
     parser = argparse.ArgumentParser(
-        description="Compares two configuration files and shows a difference."
+        description=(
+            "Compares two configuration files (JSON and YAML) "
+            "and shows a difference."
+        )
     )
     parser.add_argument(
         '-f', 
         '--format',
         default='stylish', 
-        help='set format of output'
+        help=(
+            f"set format of output. Available formats: {available_formats}. "
+            f"Default: %(default)s"
+        )
         )
     parser.add_argument("first_file")
     parser.add_argument("second_file")
@@ -25,7 +32,8 @@ def main():
             generate_diff(
                 argument.first_file,
                 argument.second_file,
-                argument.format)
+                argument.format
+                )
             )
     except ValueError as e:
         print(e) 

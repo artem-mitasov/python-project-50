@@ -1,4 +1,4 @@
-def stylish(prepared_data):
+def stylish_formatter(prepared_data):
     depth = ""
     step = "    "
 
@@ -6,7 +6,9 @@ def stylish(prepared_data):
         result = []
         for item in prepared_data:
             if item['type'] != 'nested':
-                result.append(f'{stylish_node_formatter(item, depth, step)}')
+                result.append(
+                    f'{stylish_node_formatter(item, depth, step)}'
+                    )
             else:
                 result.append(
                     f'{depth + step}{item["key"]}: '
@@ -50,7 +52,7 @@ def stylish_node_formatter(knot, depth, step):
 
 def inner_dict_formatter(any_dict, depth, step):
     res = ['{']
-    for key, value in any_dict.items():
+    for key, value in sorted(any_dict.items()):
         if not isinstance(value, dict):
             res.append(f"{depth + step}{key}: {format_value(value)}")
         else:
@@ -78,8 +80,3 @@ def output_formatter(value, depth, step):
         return inner_dict_formatter(value, depth + step, step)
     else:
         return format_value(value)
-
-
-formatters = {
-    'stylish': stylish
-}

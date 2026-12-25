@@ -5,62 +5,52 @@ from gendiff.formatters import formatters
 
 
 
-TEST_DATA_PATH = Path('tests/test_data')
+TEST_DATA_FILES_PATH = Path('tests/test_data/test_files')
+TEST_DATA_RESULTS_PATH = Path('tests/test_data/results')
 
-file_list = [
-    ('json_file1.json', 'json_file2.json', 'result1.txt'),
-    ('json_file1.json', 'json_file1.json', 'result2.txt'),
-    ('json_file3.json', 'json_file3.json', 'result3.txt'),
-    ('json_file3.json', 'json_file2.json', 'result4.txt'),
-    ('json_file1.json', 'json_file3.json', 'result5.txt'),
-    ('nested_file1.json', 'nested_file2.json', 'result6.txt'),
-    ('nested_file3.json', 'nested_file4.json', 'result7.txt'),
-    ('yaml_file1.yml', 'yaml_file2.yml', 'result1.txt'),
-    ('yaml_file1.yml', 'yaml_file1.yml', 'result2.txt'),
-    ('yaml_file3.yml', 'yaml_file3.yml', 'result3.txt'),
-    ('yaml_file3.yml', 'yaml_file2.yml', 'result4.txt'),
-    ('yaml_file1.yml', 'yaml_file3.yml', 'result5.txt'),
-    ('nested_file1.yml', 'nested_file2.yml', 'result6.txt'),
-    ('nested_file3.yml', 'nested_file4.yml', 'result7.txt'),
+file_pairs = [
+    ('plain_file1', 'plain_file2', 'result1'),
+    ('plain_file1', 'empty_file', 'result2'),
+    ('nested_file1', 'nested_file2', 'result3'),
+    ('empty_file', 'nested_file2', 'result4'),
 ]
 
-@pytest.mark.parametrize('first_file, second_file, expected', file_list)
-def test_generate_diff(first_file, second_file, expected):
-    actual = generate_diff(
-        TEST_DATA_PATH / first_file,
-        TEST_DATA_PATH / second_file
+file_formats = ['json', 'yml']
+formatters_list = ['plain', 'stylish', 'json', None]
+
+@pytest.mark.parametrize('first_file, second_file, result', file_pairs)
+@pytest.mark.parametrize('file_format', file_formats)
+@pytest.mark.parametrize('formatter', formatters_list)
+def test_generate_diff(first_file, second_file, result, file_format, formatter):
+
+    if formatter is None:
+        actual = generate_diff(
+            TEST_DATA_FILES_PATH / f'{file_format}_files' / f'{first_file}.{file_format}',
+            TEST_DATA_FILES_PATH / f'{file_format}_files' / f'{second_file}.{file_format}',
+        )
+    else:
+        actual = generate_diff(
+            TEST_DATA_FILES_PATH / f'{file_format}_files' / f'{first_file}.{file_format}',
+            TEST_DATA_FILES_PATH / f'{file_format}_files' / f'{second_file}.{file_format}',
+            formatter
         )
 
-    expected_output = (TEST_DATA_PATH / expected).read_text()
+    prefix = 'stylish' if formatter is None else str(formatter)
+    expected = (
+        TEST_DATA_RESULTS_PATH / 
+        f"{prefix}_results/{prefix}_{result}.txt"
+        ).read_text()
 
-    assert actual == expected_output
+    assert actual == expected
 
 
-plain_file_list = [
-    ('nested_file3.json', 'nested_file4.json', 'result8.txt'),
-    ('nested_file3.yml', 'nested_file4.yml', 'result8.txt')
-]
 
-# testing plain formatter
-@pytest.mark.parametrize('first_file, second_file, expected', plain_file_list)
-def test_generate_diff_plain(first_file, second_file, expected):
-    actual = generate_diff(
-        TEST_DATA_PATH / first_file,
-        TEST_DATA_PATH / second_file,
-        'plain'
-        )
-
-    expected_output = (TEST_DATA_PATH / expected).read_text()
-
-    assert actual == expected_output
-
-# testing ValueError for wrong format value
 def test_wrong_format_value():
     available_formats = ', '.join(formatters.keys())
     with pytest.raises(ValueError) as error:
         generate_diff(
-            TEST_DATA_PATH / 'json_file1.json',
-            TEST_DATA_PATH / 'json_file2.json',
+            TEST_DATA_FILES_PATH / 'json_files/plain_file1.json',
+            TEST_DATA_FILES_PATH / 'json_files/plain_file2.json',
             666
         )
     assert str(error.value) == (

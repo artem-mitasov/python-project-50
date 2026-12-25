@@ -1,4 +1,4 @@
-def plain(prepared_data):
+def plain_formatter(prepared_data):
     current_path = []
 
     def iter_(prepared_data, current_path):

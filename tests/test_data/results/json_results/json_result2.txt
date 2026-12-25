@@ -1,0 +1,18 @@
+{
+    "follow": {
+        "status": "removed",
+        "value": false
+    },
+    "host": {
+        "status": "removed",
+        "value": "hexlet.io"
+    },
+    "proxy": {
+        "status": "removed",
+        "value": "123.234.53.22"
+    },
+    "timeout": {
+        "status": "removed",
+        "value": 50
+    }
+}

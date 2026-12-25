@@ -1,7 +1,7 @@
 [project]
 name = "gendiff"
 version = "0.1.0"
-description = "Add your description here"
+description = "CLI utility for comparing JSON and YAML configuration files"
 readme = "README.md"
 authors = [
     { name = "Artem Mitasov", email = "mitasov.artem@gmail.com" }

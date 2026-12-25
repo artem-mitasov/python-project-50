@@ -4,44 +4,111 @@
 
 [![Python CI](https://github.com/artem-mitasov/python-project-50/actions/workflows/pyci.yml/badge.svg)](https://github.com/artem-mitasov/python-project-50/actions/workflows/pyci.yml)
 
-В этом проекте отрабатывается работа с коллекциями. Изучаются способы построения и обхода деревьев. Вы познакомитесь с разными форматами данных (JSON, YAML), научитесь их парсить и формировать. Начнете писать тесты (pytest) и освоите разработку через них. Познакомитесь с непрерывной интеграцией (CI) и элементами экстремального программирования (XP)
+CLI-утилита для сравнения двух конфигурационных файлов. Поддерживает форматы JSON и YAML и позволяет выводить различия в нескольких форматах: `stylish`, `plain` и `json`.
 
-Учебный проект Хекслета: https://ru.hexlet.io/programs/python
-Как это должно работать: https://asciinema.org/a/Pe6QypnLEmFWssNAjCOJN1iii
+В проекте отрабатывается работа с коллекциями, построение и обход деревьев, парсинг и обработка разных форматов данных. Также рассматриваются автоматическое тестирование с `pytest`, непрерывная интеграция (CI) и элементы экстремального программирования (XP).
+
+Учебный проект [Хекслета](https://ru.hexlet.io/programs/python).
+
+Демонстрация работы: [asciinema]( https://asciinema.org/a/pVdNJ9YOLPldb1Vl).
 
 ## Стек
 
 - Python
+- uv
+- argparse
+- pathlib
+- json
+- PyYAML
+- pytest
+- Ruff
+- JSON
+- YAML
 
 ## Установка
 
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
+Клонируйте репозиторий:
 
 ```bash
 git clone https://github.com/artem-mitasov/python-project-50.git
 cd python-project-50
 ```
 
-## Использование
-
-Compare two JSON and two YAML configuration files:
-[Demonstration](https://asciinema.org/a/G69Xb69UdXJZxO0H) 
+Установите зависимости:
 
 ```bash
-gendiff tests/test_data/json_file1.json tests/test_data/json_file2.json
-gendiff tests/test_data/yaml_file1.yml tests/test_data/yaml_file2.yml 
+make install
 ```
 
-<details>
+Соберите пакет:
 
+```bash
+make build
+```
 
+Установите CLI-утилиту:
 
-<details>
-<summary>Автоматические тесты Хекслета</summary>
+```bash
+make package-install
+```
 
-Тесты запускаются на каждый коммит. За запуск отвечает файл `.github/workflows/hexlet-check.yml` — не удаляйте и не переименовывайте ни его, ни репозиторий.
+## Использование
 
-</details>
+Общий формат команды:
+
+```bash
+gendiff [options] <first_file> <second_file>
+```
+
+Сравнение JSON-файлов:
+
+```bash
+gendiff examples/file1.json examples/file2.json
+```
+
+Сравнение YAML-файлов:
+
+```bash
+gendiff examples/file1.yml examples/file2.yml
+```
+
+По умолчанию результат выводится в формате `stylish`.
+
+Чтобы выбрать формат вывода, используйте опцию `-f` или `--format`:
+
+```bash
+gendiff -f stylish examples/file1.json examples/file2.json
+gendiff -f plain examples/file1.json examples/file2.json
+gendiff -f json examples/file1.json examples/file2.json
+```
+
+Справка по команде:
+
+```bash
+gendiff --help
+```
+
+## Разработка
+
+Запуск тестов:
+
+```bash
+make test
+```
+
+Проверка покрытия тестами:
+
+```bash
+make test-coverage
+```
+
+Проверка кода линтером:
+
+```bash
+make lint
+```
+
+Автоматические тесты Хекслета запускаются при каждом коммите. За их запуск отвечает workflow `.github/workflows/hexlet-check.yml`. Не удаляйте и не переименовывайте этот файл или репозиторий.
 
 ## О Хекслете
 
