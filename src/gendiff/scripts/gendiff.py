@@ -1,4 +1,5 @@
 import argparse
+import sys
 
 from gendiff.formatters import available_formatters
 from gendiff.generate_diff import generate_diff
@@ -34,7 +35,8 @@ def main():
                 )
             )
     except ValueError as e:
-        print(e) 
+        print(e, file=sys.stderr) 
+        sys.exit(1)
 
 
 if __name__ == "__main__":

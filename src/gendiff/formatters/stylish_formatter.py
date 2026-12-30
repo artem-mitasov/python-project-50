@@ -15,7 +15,7 @@ def stylish_formatter(prepared_data):
                     f'{iter_(item["children"], depth + step, step)}'
                     )
         return (
-            f'{depth}{{\n}}' if result == [] else 
+            f'{{\n{depth}}}' if result == [] else 
             f"{{\n{('\n').join(result)}\n{depth}}}"
         ) 
     return iter_(prepared_data, depth, step)
