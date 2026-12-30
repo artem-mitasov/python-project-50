@@ -1,12 +1,14 @@
-import pytest
 from pathlib import Path
+import pytest
+
 from gendiff import generate_diff
-from gendiff.formatters import formatters
+from gendiff.formatters import available_formatters
 
 
+TEST_DATA_PATH = Path(__file__).parent / "test_data"
 
-TEST_DATA_FILES_PATH = Path('tests/test_data/test_files')
-TEST_DATA_RESULTS_PATH = Path('tests/test_data/results')
+TEST_DATA_FILES_PATH = TEST_DATA_PATH / "test_files"
+TEST_DATA_RESULTS_PATH = TEST_DATA_PATH / "results"
 
 file_pairs = [
     ('plain_file1', 'plain_file2', 'result1'),
@@ -44,9 +46,7 @@ def test_generate_diff(first_file, second_file, result, file_format, formatter):
     assert actual == expected
 
 
-
 def test_wrong_format_value():
-    available_formats = ', '.join(formatters.keys())
     with pytest.raises(ValueError) as error:
         generate_diff(
             TEST_DATA_FILES_PATH / 'json_files/plain_file1.json',
@@ -54,5 +54,17 @@ def test_wrong_format_value():
             666
         )
     assert str(error.value) == (
-        f"Unknown format: '666'. Available formats: {available_formats}"
+        f"Unknown format: '666'. Available formats: {available_formatters()}"
     )
+
+
+def test_empty_line_plain_formatter():
+    actual = generate_diff(
+        TEST_DATA_FILES_PATH / 'json_files/nested_file3.json',
+        TEST_DATA_FILES_PATH / 'json_files/nested_file4.json',
+        'plain'
+        )
+    expected = (
+        TEST_DATA_RESULTS_PATH / 'plain_results/plain_result5.txt'
+        ).read_text()
+    assert actual == expected

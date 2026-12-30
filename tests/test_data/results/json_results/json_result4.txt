@@ -1,7 +1,8 @@
-{
-    "common": {
-        "status": "added",
-        "value": {
+[
+    {
+        "key": "common",
+        "type": "added",
+        "added_value": {
             "follow": false,
             "setting1": "Value 1",
             "setting3": null,
@@ -10,25 +11,27 @@
                 "key5": "value5"
             },
             "setting6": {
+                "key": "value",
+                "ops": "vops",
                 "doge": {
                     "wow": "so much"
-                },
-                "key": "value",
-                "ops": "vops"
+                }
             }
         }
     },
-    "group1": {
-        "status": "added",
-        "value": {
-            "baz": "bars",
+    {
+        "key": "group1",
+        "type": "added",
+        "added_value": {
             "foo": "bar",
+            "baz": "bars",
             "nest": "str"
         }
     },
-    "group3": {
-        "status": "added",
-        "value": {
+    {
+        "key": "group3",
+        "type": "added",
+        "added_value": {
             "deep": {
                 "id": {
                     "number": 45
@@ -37,4 +40,4 @@
             "fee": 100500
         }
     }
-}
+]

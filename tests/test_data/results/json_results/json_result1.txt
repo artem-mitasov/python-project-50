@@ -1,19 +1,28 @@
-{
-    "follow": {
-        "status": "removed",
-        "value": false
+[
+    {
+        "key": "follow",
+        "type": "removed",
+        "removed_value": false
     },
-    "proxy": {
-        "status": "removed",
-        "value": "123.234.53.22"
+    {
+        "key": "host",
+        "type": "unchanged",
+        "value": "hexlet.io"
     },
-    "timeout": {
-        "status": "changed",
-        "old_value": 50,
-        "new_value": 20
+    {
+        "key": "proxy",
+        "type": "removed",
+        "removed_value": "123.234.53.22"
     },
-    "verbose": {
-        "status": "added",
-        "value": true
+    {
+        "key": "timeout",
+        "type": "changed",
+        "removed_value": 50,
+        "added_value": 20
+    },
+    {
+        "key": "verbose",
+        "type": "added",
+        "added_value": true
     }
-}
+]

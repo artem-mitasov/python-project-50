@@ -12,30 +12,30 @@ def plain_formatter(prepared_data):
                 result.append(
                     iter_(item["children"], current_path + [item['key']])
                     )
-        result = list(filter(lambda x: x is not None, result))
+        result = list(filter(lambda x: x not in (None, ''), result))
         return ("\n").join(result)
     return iter_(prepared_data, current_path)
 
 
-def plain_node_formatter(knot, current_path):
-    path = property_path(current_path, knot['key'])
-    match knot['type']:
+def plain_node_formatter(node, current_path):
+    path = property_path(current_path, node['key'])
+    match node['type']:
         case 'removed':
             return f"Property '{path}' was removed"
         case 'added':
             return (
                 f"Property '{path}' was added with value: "
-                f"{value_formatter(knot['added_value'])}"
+                f"{plain_format_value(node['added_value'])}"
             )
         case 'changed':
             return (
                 f"Property '{path}' was updated. "
-                f"From {value_formatter(knot['removed_value'])} "
-                f"to {value_formatter(knot['added_value'])}"
+                f"From {plain_format_value(node['removed_value'])} "
+                f"to {plain_format_value(node['added_value'])}"
             )
 
 
-def value_formatter(value):
+def plain_format_value(value):
     if isinstance(value, str):
         return f"'{value}'"
     elif isinstance(value, bool):
@@ -45,7 +45,7 @@ def value_formatter(value):
     elif isinstance(value, (list, dict)):
         return '[complex value]'
     else:
-        return value
+        return str(value)
 
 
 def property_path(current_path, value):
